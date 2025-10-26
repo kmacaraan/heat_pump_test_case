@@ -23,7 +23,7 @@ class DataVisualizer:
             columns = self.data.columns
         self.data["date_time"] = pd.to_datetime(self.data.iloc[:,0])    # set first column as date_time
         for column in columns:
-            plt.plot(self.data['date_time'], self.data[column], marker='o', label=column)
+            plt.plot(self.data['date_time'], self.data[column], marker='o', label=column, linestyle = 'None')
         plt.title(title)
         plt.xlabel(xlabel)
         plt.ylabel(ylabel)
@@ -42,14 +42,14 @@ class DataVisualizer:
         fig, ax1 = plt.subplots(figsize = (12, 6))
 
         # Plot first series
-        ax1.plot(x_data, self.data[y1_column], color = 'tab:blue', marker = 'o', label = y1_column)
+        ax1.plot(x_data, self.data[y1_column], color = 'tab:blue', marker = 'o', label = y1_column, linestyle = 'None')
         ax1.set_xlabel(xlabel)
         ax1.set_ylabel(y1_label, color = 'tab:blue')
         ax1.tick_params(axis = 'y', labelcolor = 'tab:blue')
 
         # Secondary axis
         ax2 = ax1.twinx()
-        ax2.plot(x_data, self.data[y2_column], color = 'tab:red', marker = 'x', label = y2_column)
+        ax2.plot(x_data, self.data[y2_column], color = 'tab:red', marker = 'x', label = y2_column, linestyle = 'None')
         ax2.set_ylabel(y2_label, color = 'tab:red')
         ax2.tick_params(axis='y', labelcolor = 'tab:red')
 
